@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Signal {
+  id            String    @id @default(uuid())
+  symbol        String
+  direction     Direction
+  entry_price   Decimal   @db.Decimal(10, 2)
+  stop_loss     Decimal   @db.Decimal(10, 2)
+  target_price  Decimal   @db.Decimal(10, 2)
+  entry_time    DateTime
+  expiry_time   DateTime
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  status        Status    @default(OPEN)
+  realized_roi  Decimal?  @db.Decimal(10, 2)
+
+  @@index([symbol, status])
+  @@map("signals")
+}
+
+enum Direction {
+  BUY
+  SELL
+}
+
+enum Status {
+  OPEN
+  TARGET_HIT
+  STOPLOSS_HIT
+  EXPIRED
+}
