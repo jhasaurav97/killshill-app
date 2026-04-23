@@ -273,7 +273,7 @@ This project fulfills:
 
 ## 📹 Loom Video
 
-(Attach your Loom video link here)
+https://www.loom.com/share/09e63682d6af4887807b188d60572586
 
 ---
 
